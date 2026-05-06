@@ -1,0 +1,15 @@
+[Unit]
+Description=Prediction Bot Telegram Worker
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/prediction-bot
+EnvironmentFile=/opt/prediction-bot/.env
+ExecStart=/opt/prediction-bot/.venv/bin/python -m app.bot.worker
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
